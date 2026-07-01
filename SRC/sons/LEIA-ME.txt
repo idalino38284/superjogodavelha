@@ -1,0 +1,17 @@
+PASTA DE SONS
+=============
+
+Os efeitos sonoros deste jogo são GERADOS POR CÓDIGO usando a Web Audio API
+(veja a seção "SONS" no arquivo js/jogo.js). Assim o jogo não depende de
+arquivos externos e funciona offline.
+
+- Jogador X -> som agudo e curto (onda quadrada, 660 Hz)
+- Jogador O -> som mais grave (onda triangular, 330 Hz)
+- Conquistar um tabuleiro -> som de destaque (onda dente-de-serra, 880 Hz)
+- Início / vitória -> pequena fanfarra
+
+Caso queira usar arquivos de áudio próprios (.mp3 / .wav), coloque-os nesta
+pasta e substitua as funções somX(), somO(), etc. por:
+
+    const audio = new Audio("SRC/sons/seu-arquivo.mp3");
+    audio.play();

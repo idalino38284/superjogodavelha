@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Jogo da Velha</title>
+
+  <!-- Descrição e tema para o PWA (aplicativo instalável) -->
+  <meta name="description" content="Super Jogo da Velha - 9 tabuleiros, multiplayer na mesma tela!" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Manifesto: arquivo que torna o jogo instalável na área de trabalho / celular -->
+  <link rel="manifest" href="SRC/manifest.json" />
+  <link rel="icon" href="SRC/icones/icone.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="SRC/icones/icone.svg" />
+
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body class="tema-claro">
+
+  <!-- ======================= TELA INICIAL ======================= -->
+  <section id="telaInicial" class="tela tela-inicial">
+    <div class="cartao-inicial">
+      <h1 class="titulo-jogo">Super <span>Jogo da Velha</span></h1>
+      <p class="subtitulo">9 tabuleiros. 2 jogadores. Uma única tela.</p>
+
+      <!-- Botão principal que leva para a tela do jogo -->
+      <button id="botaoJogarAgora" class="botao botao-principal">▶ Jogar Agora!</button>
+
+      <!-- Seletor de tema (3 opções) -->
+      <div class="grupo-temas">
+        <span class="rotulo-tema">Tema:</span>
+        <button class="botao-tema" data-tema="tema-claro">☀ Claro</button>
+        <button class="botao-tema" data-tema="tema-contraste">◐ Contraste</button>
+        <button class="botao-tema" data-tema="tema-escuro">🌙 Escuro</button>
+      </div>
+
+      <!-- Botão para instalar o jogo (aparece quando o navegador permite) -->
+      <button id="botaoInstalar" class="botao botao-instalar" hidden>⬇ Instalar Jogo</button>
+    </div>
+  </section>
+
+  <!-- ======================= TELA DO JOGO ======================= -->
+  <section id="telaJogo" class="tela tela-jogo" hidden>
+
+    <header class="cabecalho-jogo">
+      <button id="botaoVoltar" class="botao botao-pequeno">‹ Voltar</button>
+      <div id="placar" class="placar">
+        <span class="marca-x">X: <b id="pontosX">0</b></span>
+        <span class="marca-o">O: <b id="pontosO">0</b></span>
+      </div>
+      <button id="botaoReiniciar" class="botao botao-pequeno">↻ Reiniciar</button>
+    </header>
+
+    <!-- Aviso de quem é a vez -->
+    <div id="avisoVez" class="aviso-vez">Vez do jogador <b class="marca-x">X</b></div>
+
+    <!-- Grade principal com os 9 tabuleiros (preenchida pelo JavaScript) -->
+    <main id="gradePrincipal" class="grade-principal"></main>
+
+  </section>
+
+  <!-- ======================= MODAL DE FIM DE JOGO ======================= -->
+  <div id="modalFim" class="modal" hidden>
+    <div class="modal-conteudo">
+      <h2 id="tituloFim">Fim de Jogo!</h2>
+      <p id="mensagemFim"></p>
+      <button id="botaoJogarNovamente" class="botao botao-principal">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="js/jogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+/* =========================================================
+   Super Jogo da Velha - Folha de Estilos
+   Comentários em português para explicação em sala de aula.
+   ========================================================= */
+
+/* Variáveis de cor padrão (serão trocadas pelos temas) */
+:root {
+  --cor-fundo: #eef2ff;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1e1b4b;
+  --cor-destaque: #4f46e5;
+  --cor-x: #dc2626;      /* X em vermelho */
+  --cor-o: #2563eb;      /* O em azul */
+  --cor-celula: #f8fafc;
+  --cor-borda: #c7d2fe;
+  --cor-tabuleiro-ativo: #fde68a; /* tabuleiro onde é permitido jogar */
+}
+
+/* ---------- TEMA CLARO ---------- */
+.tema-claro {
+  --cor-fundo: #eef2ff;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1e1b4b;
+  --cor-destaque: #4f46e5;
+  --cor-x: #dc2626;
+  --cor-o: #2563eb;
+  --cor-celula: #f8fafc;
+  --cor-borda: #c7d2fe;
+  --cor-tabuleiro-ativo: #fde68a;
+}
+
+/* ---------- TEMA CONTRASTE (cores fortes) ---------- */
+.tema-contraste {
+  --cor-fundo: #000000;
+  --cor-cartao: #111111;
+  --cor-texto: #ffffff;
+  --cor-destaque: #facc15;
+  --cor-x: #ff0055;   /* rosa forte */
+  --cor-o: #00e5ff;   /* ciano forte */
+  --cor-celula: #1a1a1a;
+  --cor-borda: #facc15;
+  --cor-tabuleiro-ativo: #3b3b00;
+}
+
+/* ---------- TEMA ESCURO ---------- */
+.tema-escuro {
+  --cor-fundo: #0f172a;
+  --cor-cartao: #1e293b;
+  --cor-texto: #e2e8f0;
+  --cor-destaque: #818cf8;
+  --cor-x: #f87171;
+  --cor-o: #60a5fa;
+  --cor-celula: #334155;
+  --cor-borda: #475569;
+  --cor-tabuleiro-ativo: #78350f;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  overflow-x: hidden; /* evita barra de rolagem horizontal indesejada */
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+.tela { min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+
+/* Esconde qualquer elemento com o atributo hidden */
+[hidden] { display: none !important; }
+
+/* ---------- Botões ---------- */
+.botao {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  color: #fff;
+  background: var(--cor-destaque);
+  transition: transform 0.1s, opacity 0.2s;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: translateY(1px); }
+
+.botao-principal { font-size: 1.3rem; padding: 16px 32px; }
+.botao-pequeno { font-size: 0.9rem; padding: 8px 14px; }
+.botao-instalar { background: #16a34a; }
+
+/* ---------- Tela Inicial ---------- */
+.tela-inicial { justify-content: center; }
+.cartao-inicial {
+  background: var(--cor-cartao);
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  text-align: center;
+  max-width: 90vw;
+}
+.titulo-jogo { font-size: 2.5rem; margin-bottom: 8px; }
+.titulo-jogo span { color: var(--cor-destaque); }
+.subtitulo { opacity: 0.75; margin-bottom: 28px; }
+
+.grupo-temas { margin: 28px 0 16px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.rotulo-tema { font-weight: 600; }
+.botao-tema {
+  cursor: pointer;
+  border: 2px solid var(--cor-borda);
+  background: var(--cor-celula);
+  color: var(--cor-texto);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.botao-tema:hover { border-color: var(--cor-destaque); }
+
+/* ---------- Tela do Jogo ---------- */
+.tela-jogo { padding: 16px; }
+.cabecalho-jogo {
+  width: min(96vw, 620px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.placar { font-size: 1.2rem; display: flex; gap: 16px; }
+.marca-x { color: var(--cor-x); }
+.marca-o { color: var(--cor-o); }
+
+.aviso-vez { font-size: 1.2rem; margin-bottom: 16px; }
+
+/* Grade dos 9 tabuleiros (3x3) */
+.grade-principal {
+  display: grid;
+  /* minmax(0, 1fr) permite que as colunas encolham abaixo do conteúdo.
+     Sem isso, ao marcar a primeira letra o tabuleiro "inchava" e estourava. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  /* Limita pela largura E pela altura da tela, para o tabuleiro caber
+     inteiro e os dois jogadores conseguirem ver tudo. */
+  width: min(96vw, 82vh, 600px);
+  max-width: 100%;
+}
+
+/* Cada mini-tabuleiro */
+.tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--cor-borda);
+  padding: 6px;
+  border-radius: 10px;
+  position: relative;
+  min-width: 0; /* permite encolher dentro da grade principal */
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+/* Tabuleiro onde o jogador atual DEVE jogar.
+   Usamos box-shadow INTERNO (inset) para o destaque não "vazar" para fora
+   da grade e criar barra de rolagem horizontal. */
+.tabuleiro.ativo {
+  background: var(--cor-tabuleiro-ativo);
+  box-shadow: inset 0 0 0 4px var(--cor-destaque);
+}
+
+/* Tabuleiro já vencido/empatado mostra o resultado por cima */
+.tabuleiro.vencido::after {
+  content: attr(data-vencedor);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 900;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.55);
+}
+.tabuleiro.vencido-x::after { color: var(--cor-x); }
+.tabuleiro.vencido-o::after { color: var(--cor-o); }
+.tabuleiro.vencido-empate::after { color: #9ca3af; font-size: 1.6rem; }
+
+/* Célula individual */
+.celula {
+  background: var(--cor-celula);
+  border: none;
+  border-radius: 6px;
+  aspect-ratio: 1 / 1;
+  min-width: 0;  /* impede que a letra marcada force a célula a crescer */
+  min-height: 0;
+  font-size: clamp(0.9rem, 3.5vw, 2rem);
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-texto);
+  transition: background 0.15s;
+}
+.celula:hover:not(:disabled) { background: var(--cor-destaque); color: #fff; }
+.celula:disabled { cursor: default; }
+.celula.marca-x { color: var(--cor-x); }
+.celula.marca-o { color: var(--cor-o); }
+
+/* ---------- Modal de fim de jogo ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.modal-conteudo {
+  background: var(--cor-cartao);
+  padding: 36px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 90vw;
+}
+.modal-conteudo h2 { margin-bottom: 12px; font-size: 2rem; }
+.modal-conteudo p { margin-bottom: 24px; font-size: 1.2rem; }
+
+/* Animação de aparecer */
+@keyframes surgir { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+.celula.marca-x, .celula.marca-o { animation: surgir 0.15s ease-out; }
+
+/* =========================================================
+   RESPONSIVIDADE (SMARTPHONE)
+   Ajustes para telas menores, deixando o jogo confortável
+   de tocar com o dedo.
+   ========================================================= */
+@media (max-width: 500px) {
+  .tela-jogo { padding: 10px; }
+
+  /* Cabeçalho: placar em destaque ocupando a linha inteira no topo */
+  .cabecalho-jogo { gap: 6px; }
+  .placar {
+    order: -1;               /* placar aparece antes dos botões */
+    width: 100%;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+  .botao-pequeno { font-size: 0.85rem; padding: 8px 12px; }
+
+  .aviso-vez { font-size: 1rem; text-align: center; margin-bottom: 10px; }
+
+  /* Grade e espaçamentos um pouco menores para caber melhor */
+  .grade-principal { gap: 6px; }
+  .tabuleiro { gap: 3px; padding: 4px; border-radius: 8px; }
+  .celula { border-radius: 4px; }
+
+  /* O símbolo de vencedor sobre o tabuleiro precisa ser menor */
+  .tabuleiro.vencido::after { font-size: 2.6rem; }
+  .tabuleiro.vencido-empate::after { font-size: 1.1rem; }
+}
+
+/* Telas muito estreitas (celulares pequenos) */
+@media (max-width: 360px) {
+  .titulo-jogo { font-size: 2rem; }
+  .cartao-inicial { padding: 28px 20px; }
+  .botao-principal { font-size: 1.1rem; padding: 14px 24px; }
+}
+
+/* Em paisagem e telas baixas: aproveita a altura disponível */
+@media (max-height: 620px) and (orientation: landscape) {
+  .grade-principal { width: min(70vh, 92vw); }
+}
